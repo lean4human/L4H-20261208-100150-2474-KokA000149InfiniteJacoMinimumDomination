@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100150-2474-KokA000149InfiniteJacoMinimumDomination",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $J_\\infty(x)$ be the underlying simple undirected infinite linear Jaco graph, with vertices $v_1,v_2,\\ldots$. For the base $e$ of the natural logarithm, put\n$$\na(t)=\\lfloor e^t\\rfloor,\\qquad t=0,1,2,\\ldots,\\qquad X=\\{v_{a(t)}:t\\ge 0\\}.\n$$\nThese are the indices of OEIS A000149. The artificially adjoined first vertex $v_1$ is included because $a(0)=1$.\n\nIs $X$ a $\\gamma$-set of $J_\\infty(x)$? This asks whether $X$ dominates the graph and has minimum cardinality among all dominating sets $D$, that is, $|X|\\le |D|$ for every such $D$.",
+          "title": "Kok’s Conjecture 2.12 on A000149 and minimum domination of the infinite linear Jaco graph",
+          "value": "This tests whether the indices obtained by taking floors of powers of e cover the infinite Jaco graph by closed neighborhoods and achieve minimum cardinality."
+        },
+        "zh": {
+          "statement": "设 $J_\\infty(x)$ 为无限线性 Jaco 图的底层简单无向图，顶点为 $v_1,v_2,\\ldots$。以自然对数的底 $e$ 定义\n$$\na(t)=\\lfloor e^t\\rfloor,\\qquad t=0,1,2,\\ldots,\\qquad X=\\{v_{a(t)}:t\\ge 0\\}.\n$$\n这些下标来自 OEIS A000149。由于 $a(0)=1$，集合包含作者人为加入的首个顶点 $v_1$。\n\n$X$ 是否为 $J_\\infty(x)$ 的 $\\gamma$-集？也就是说，$X$ 是否支配该图，并且在所有支配集 $D$ 中具有最小基数，即对每个这样的 $D$ 都有 $|X|\\le |D|$？",
+          "title": "Kok 猜想 2.12：A000149 与无限线性 Jaco 图的最小支配集",
+          "value": "本题检验以 e 的非负整数次幂取整得到的顶点下标，能否通过闭邻域覆盖无限 Jaco 图，并达到支配集的最小基数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johan Kok"
+        ],
+        "locator": "arXiv:2507.16500v1, §2.3, Conjecture 2.12, first paragraph, printed and PDF p. 9. The preceding paragraph on p. 8 introduces the artificial initial 1.",
+        "path": "README.md",
+        "prior_credit": "Johan Kok proposed the infinite-graph assertion. OEIS A000149 supplies the exponential floor sequence. Kok’s earlier domination note supplies the graph and γ-set definitions and a procedure for finite Jaco graphs. The TrureTuring repository’s registered Lean result supplies the refutation by the undominated vertex 88.",
+        "revision": "83722cdb85ff1400381d6da834cd7430e0e75a04",
+        "sha256": "69c4795d6e07d97cb579b4335e041e1badfb187f8767fbdda275198fe182b978"
+      },
+      "state": "preparing",
+      "target_digest": "9f53b968407e65c0ab62b73cf32cacd15e262172ee815457d462fd8123866ff3"
+    }
+  }
 }
