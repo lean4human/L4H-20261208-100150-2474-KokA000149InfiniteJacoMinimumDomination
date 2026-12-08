@@ -24,6 +24,30 @@
           "value": "本题检验以 e 的非负整数次幂取整得到的顶点下标，能否通过闭邻域覆盖无限 Jaco 图，并达到支配集的最小基数。"
         }
       },
+      "review": {
+        "boundary_cases": "Exponent zero contributes label 1. The table’s dummy index zero is excluded from the indegree recurrence and is not a vertex.",
+        "correspondence": {
+          "conclusion": "The A000149 vertices dominate the graph, and their cardinality is at most that of every competing dominating set.",
+          "correspondence": "The recursively stored right endpoint is 2i minus the count of earlier arcs reaching i. Symmetric adjacency and equality express closed neighborhoods. The existence of an embedding expresses the cardinal comparison.",
+          "definitions": "Use §2’s underlying graph of the root digraph with f(x) = x, the floors of all eᵗ from exponent zero, and closed-neighborhood minimum domination.",
+          "hypotheses": "All graph vertices have positive natural labels. Competitors are arbitrary dominating subsets of those vertices.",
+          "reviewer": "site-review-FRTLaTFnhQV95C5WCrmmeRptflNO_kLRGugHczWumBU",
+          "scope": "The registered target is the complete infinite-graph assertion in the first paragraph. The second paragraph discusses finite-family p-graphical realization.",
+          "source_statement": "arXiv:2507.16500v1, §2.3, Conjecture 2.12, first paragraph on printed and PDF p. 9, with the initial term specified at the end of p. 8."
+        },
+        "dependencies": "The paper’s §2 and its root-graph source [5], the domination definition and graph convention in [6], and OEIS A000149.",
+        "domains": "Positive natural labels, nonnegative natural exponents, real powers of e and subsets of the positive labels.",
+        "evidence": {
+          "audit_sha256": "30ed6659b1e638c341a07504f3340d936425d3ff7658969087846ebde1eb15cf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "00db4b18a549024eb04c66862ab492233f9cedc6dd1fb67caf246067d64ce0ad"
+        },
+        "nonvacuity": "X contains vertex 1 and all its labels are positive. The full vertex set is a dominating competitor.",
+        "preparer": "site-publication-83722cdb85ff1400381d6da834cd7430e0e75a04",
+        "reviewer": "site-review-FRTLaTFnhQV95C5WCrmmeRptflNO_kLRGugHczWumBU",
+        "source_sha256": "69c4795d6e07d97cb579b4335e041e1badfb187f8767fbdda275198fe182b978",
+        "target_digest": "9f53b968407e65c0ab62b73cf32cacd15e262172ee815457d462fd8123866ff3"
+      },
       "source": {
         "authors": [
           "Johan Kok"
@@ -34,7 +58,7 @@
         "revision": "83722cdb85ff1400381d6da834cd7430e0e75a04",
         "sha256": "69c4795d6e07d97cb579b4335e041e1badfb187f8767fbdda275198fe182b978"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9f53b968407e65c0ab62b73cf32cacd15e262172ee815457d462fd8123866ff3"
     }
   }
