@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero entry is a dummy and is excluded by the filter. Vertex 1 has indegree zero and right endpoint 2. Strict order excludes loops.",
+      "clause": "infinite-linear-jaco-graph",
+      "conclusion": "The recurrence gives the right endpoint at each label. The adjacency disjunction expresses precisely the edges in the underlying graph.",
+      "definitions": "With f(x) = x, the defining forward arc inequality is i < j ≤ 2i − d⁻(vᵢ). Only earlier labels can contribute to d⁻(vᵢ).",
+      "dependencies": "Kok, Susanth C and Kalayathankal, arXiv:1506.06538v1, Definition 1.1, and Kok’s 2025 research note, Definition 2.",
+      "hypotheses": "Take the simple undirected graph underlying the root digraph as specified in §2.",
+      "nonvacuity": "The graph has every positive label, including the edge v₁v₂. Each indegree count is at most i−1, so natural subtraction is exact.",
+      "quantifiers": "Vertices range over positive natural labels. The indegree at i counts all positive earlier labels k with endpoint at least i.",
+      "scope_and_credit": "Kok’s §2 explicitly adopts the underlying graph. Its finite graphs are distinct from the infinite graph named in the reviewed paragraph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent zero supplies label 1, identified as artificial in the preceding paragraph. Positive exponents start with labels 2, 7, 20 and 54.",
+      "clause": "a000149-with-initial-one",
+      "conclusion": "kokJacoA000149 represents the full set of labels used for X in the conjecture.",
+      "definitions": "Real.exp 1 is e and natural floor agrees with floor on these positive powers.",
+      "dependencies": "Mathlib real exponential, natural powers and natural floor. OEIS A000149 records the zero offset.",
+      "hypotheses": "The source names exactly OEIS A000149.",
+      "nonvacuity": "The set contains label 1, and every selected label is positive because eᵗ ≥ 1.",
+      "quantifiers": "Membership is existential over all nonnegative integer exponents.",
+      "scope_and_credit": "Kok chose the vertex set in §§2.3 and Conjecture 2.12. OEIS provides the sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality alternative lets a selected vertex dominate itself. The premise 1 ≤ i restricts coverage to actual vertices.",
+      "clause": "closed-neighborhood-domination",
+      "conclusion": "The first conjunct says that the entire A000149 set simultaneously dominates the infinite graph.",
+      "definitions": "Membership or adjacency is exactly closed-neighborhood coverage.",
+      "dependencies": "Kok’s 2025 research note p. 52 defines domination, using the same graph convention as the conjecture.",
+      "hypotheses": "The selected set and all competitor sets in the target are sets of positive labels.",
+      "nonvacuity": "The full positive vertex set dominates by the self-membership alternative.",
+      "quantifiers": "Each positive vertex has a witness j in the given set.",
+      "scope_and_credit": "TrureTuring’s fixed result refutes this condition, with v₈₈ as the missed vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cardinal comparison applies to infinite sets and allows equality.",
+      "clause": "minimum-cardinality",
+      "conclusion": "The conjunction asserts that X is a dominating set and achieves the minimum cardinality.",
+      "definitions": "Existence of an embedding of the selected set into the competitor is the cardinal inequality |X| ≤ |S|.",
+      "dependencies": "Kok’s research note p. 52 defines a γ-set by minimum cardinality. Lean represents the comparison by a set-subtype embedding.",
+      "hypotheses": "The competitor consists of graph vertices and dominates the infinite graph. The first target conjunct separately requires X to dominate.",
+      "nonvacuity": "There is at least one competitor, since the set of all graph vertices dominates.",
+      "quantifiers": "Compare with every dominating subset of the positive vertex set, including infinite competitors.",
+      "scope_and_credit": "The first paragraph is Kok’s conjecture. The second paragraph separately asks about p-graphical realization over finite Jaco graphs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00db4b18a549024eb04c66862ab492233f9cedc6dd1fb67caf246067d64ce0ad",
+  "repository": "lean4human/L4H-20261208-100150-2474-KokA000149InfiniteJacoMinimumDomination",
+  "reviewer_operation": "site-review-FRTLaTFnhQV95C5WCrmmeRptflNO_kLRGugHczWumBU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, Chinese publication text and registered Lean target reproduce the first paragraph’s γ-set assertion, with both domination and minimum cardinality. The exact A000149 index set includes the artificial initial label. The paper’s conclusion leaves proof or disproof to future work. The TrureTuring result is credited separately and its missed vertex refutes a necessary conjunct of the full registered assertion.",
+  "source_digest": "69c4795d6e07d97cb579b4335e041e1badfb187f8767fbdda275198fe182b978",
+  "target_id": "proposition"
+}
